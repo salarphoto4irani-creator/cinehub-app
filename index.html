@@ -1,0 +1,1820 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineHub Pro | مرجع حرفه‌ای فیلمبرداری</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #06060a;
+            --bg-secondary: #0d0d14;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.12);
+            --accent: #00d4aa;
+            --accent-warm: #ff6b35;
+            --accent-blue: #3b82f6;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --budget-low: #22c55e;
+            --budget-mid: #f59e0b;
+            --budget-high: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: -300px;
+            right: -200px;
+        }
+
+        .orb-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-warm) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation-delay: -10s;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+            top: 40%;
+            left: 30%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(40px, -40px) scale(1.05); }
+            50% { transform: translate(-30px, 30px) scale(0.95); }
+            75% { transform: translate(30px, 40px) scale(1.03); }
+        }
+
+        .grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Glass Components */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 212, 170, 0.2);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 12px 20px;
+        }
+
+        .nav-glass {
+            background: rgba(6, 6, 10, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-badge {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            color: var(--bg-primary);
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-link {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--text-primary);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn span::before,
+        .mobile-menu-btn span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn span::before { top: -5px; }
+        .mobile-menu-btn span::after { top: 5px; }
+
+        .mobile-menu-btn.active span { background: transparent; }
+        .mobile-menu-btn.active span::before { top: 0; transform: rotate(45deg); }
+        .mobile-menu-btn.active span::after { top: 0; transform: rotate(-45deg); }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 12px;
+            right: 12px;
+            z-index: 99;
+            padding: 16px;
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            background: var(--glass-bg);
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 30px 20px 50px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero-title-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 450px;
+            margin: 0 auto 24px;
+            animation: fadeInUp 0.6s ease 0.25s both;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-box::placeholder { color: var(--text-muted); }
+        .search-box:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), rgba(0, 212, 170, 0.7));
+            color: var(--bg-primary);
+            box-shadow: 0 8px 30px -8px rgba(0, 212, 170, 0.4);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 0 16px 50px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .filter-btn.budget-low.active { border-color: var(--budget-low); color: var(--budget-low); background: rgba(34, 197, 94, 0.1); }
+        .filter-btn.budget-mid.active { border-color: var(--budget-mid); color: var(--budget-mid); background: rgba(245, 158, 11, 0.1); }
+        .filter-btn.budget-high.active { border-color: var(--budget-high); color: var(--budget-high); background: rgba(239, 68, 68, 0.1); }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* Equipment Card */
+        .equipment-card {
+            overflow: hidden;
+        }
+
+        .equipment-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .equipment-category-badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .budget-badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .budget-low { background: rgba(34, 197, 94, 0.15); color: var(--budget-low); }
+        .budget-mid { background: rgba(245, 158, 11, 0.15); color: var(--budget-mid); }
+        .budget-high { background: rgba(239, 68, 68, 0.15); color: var(--budget-high); }
+
+        .equipment-icon-wrapper {
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .equipment-icon-wrapper svg {
+            width: 60px;
+            height: 60px;
+            opacity: 0.6;
+        }
+
+        .equipment-content {
+            padding: 16px 20px 20px;
+        }
+
+        .equipment-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .equipment-price {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .equipment-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .equipment-spec {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .equipment-spec-value {
+            color: var(--text-secondary);
+        }
+
+        /* Technique Card */
+        .technique-card {
+            padding: 24px;
+        }
+
+        .technique-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--accent), rgba(0, 212, 170, 0.3));
+        }
+
+        .technique-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .technique-description {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .technique-difficulty {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glass-border);
+        }
+
+        .difficulty-dot.active { background: var(--accent); }
+
+        .technique-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        /* Site Card */
+        .site-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .site-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .site-name {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .site-type {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .site-description {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            flex: 1;
+            margin-bottom: 14px;
+        }
+
+        .site-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .feature-tag {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            background: var(--glass-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Studio Simulator */
+        .simulator-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .simulator-preview {
+            height: 350px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #1a1a24 0%, #0d0d14 100%);
+        }
+
+        .studio-scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 40px;
+        }
+
+        .subject-model {
+            width: 100px;
+            height: 180px;
+            background: linear-gradient(180deg, #3a3a4a 0%, #2a2a3a 100%);
+            border-radius: 50px 50px 0 0;
+            position: relative;
+        }
+
+        .subject-head {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(180deg, #4a4a5a, #3a3a4a);
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .light-source {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .light-source.active {
+            opacity: 1;
+        }
+
+        .light-key {
+            top: 30%;
+            right: 15%;
+            background: radial-gradient(circle, rgba(255, 200, 150, 0.8), transparent 70%);
+            box-shadow: 0 0 80px 40px rgba(255, 200, 150, 0.3);
+        }
+
+        .light-fill {
+            top: 40%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(200, 220, 255, 0.6), transparent 70%);
+            box-shadow: 0 0 60px 30px rgba(200, 220, 255, 0.2);
+        }
+
+        .light-back {
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 70%);
+            box-shadow: 0 0 100px 50px rgba(255, 255, 255, 0.3);
+        }
+
+        .light-rim {
+            top: 25%;
+            left: 5%;
+            background: radial-gradient(circle, rgba(255, 150, 100, 0.7), transparent 70%);
+            box-shadow: 0 0 70px 35px rgba(255, 150, 100, 0.25);
+        }
+
+        .light-bottom {
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(150, 200, 255, 0.5), transparent 70%);
+            box-shadow: 0 0 50px 25px rgba(150, 200, 255, 0.15);
+        }
+
+        .light-indicator {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .light-indicator.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .indicator-key { top: 30%; right: 15%; }
+        .indicator-fill { top: 40%; left: 10%; }
+        .indicator-back { top: 15%; left: 50%; transform: translateX(-50%); }
+        .indicator-rim { top: 25%; left: 5%; }
+        .indicator-bottom { bottom: 10%; left: 50%; transform: translateX(-50%); }
+
+        .studio-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+        }
+
+        .lighting-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .light-control {
+            padding: 16px;
+        }
+
+        .light-control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .light-control-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .light-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .light-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: var(--glass-border);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            left: 23px;
+        }
+
+        .intensity-slider {
+            width: 100%;
+            height: 6px;
+            background: var(--glass-border);
+            border-radius: 3px;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .intensity-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .intensity-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 10;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 30px;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .mobile-nav { display: block; }
+
+            .hero { padding: 20px 16px 40px; }
+            .hero-title { font-size: 1.8rem; }
+            .hero-description { font-size: 0.9rem; }
+
+            .tabs-container { gap: 4px; }
+            .tab-btn { padding: 10px 16px; font-size: 0.8rem; }
+
+            .content-section { padding: 0 12px 40px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+
+            .simulator-preview { height: 280px; }
+
+            .lighting-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-camera .equipment-category-badge { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .category-lens .equipment-category-badge { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+        .category-audio .equipment-category-badge { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .category-light .equipment-category-badge { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .category-stabilizer .equipment-category-badge { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+        .category-drone .equipment-category-badge { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+        .category-accessory .equipment-category-badge { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-animated">
+        <div class="bg-gradient-orb orb-1"></div>
+        <div class="bg-gradient-orb orb-2"></div>
+        <div class="bg-gradient-orb orb-3"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-glass glass">
+            <div class="logo">
+                CineHub
+                <span class="logo-badge">PRO</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-section="home">خانه</a>
+                <a href="#techniques" class="nav-link" data-section="techniques">تکنیک‌ها</a>
+                <a href="#equipment" class="nav-link" data-section="equipment">تجهیزات</a>
+                <a href="#simulator" class="nav-link" data-section="simulator">شبیه‌ساز نور</a>
+                <a href="#sites" class="nav-link" data-section="sites">سایت‌ها</a>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="منو">
+                <span></span>
+            </button>
+        </nav>
+
+        <div class="mobile-nav glass">
+            <a href="#" class="mobile-nav-link active" data-section="home">خانه</a>
+            <a href="#techniques" class="mobile-nav-link" data-section="techniques">تکنیک‌ها</a>
+            <a href="#equipment" class="mobile-nav-link" data-section="equipment">تجهیزات</a>
+            <a href="#simulator" class="mobile-nav-link" data-section="simulator">شبیه‌ساز نور</a>
+            <a href="#sites" class="mobile-nav-link" data-section="sites">سایت‌ها</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge glass">
+                <span class="hero-badge-dot"></span>
+                <span>نسخه ۳.۰ - بیش از ۱۰۰ تجهیزات و ۳۰ تکنیک</span>
+            </div>
+            
+            <h1 class="hero-title">
+                مرجع کامل <span class="hero-title-accent">فیلمبرداری حرفه‌ای</span>
+            </h1>
+            
+            <p class="hero-description">
+                تکنیک‌های پیشرفته، تجهیزات متناسب با هر بودجه و شبیه‌ساز استودیو نورپردازی.
+                از تازه‌کار تا حرفه‌ای، همه چیز اینجاست.
+            </p>
+        </section>
+
+        <!-- Search -->
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="جستجوی تکنیک، تجهیزات و..." id="searchInput">
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="techniques">تکنیک‌ها</button>
+            <button class="tab-btn" data-tab="equipment">تجهیزات</button>
+            <button class="tab-btn" data-tab="simulator">شبیه‌ساز نور</button>
+            <button class="tab-btn" data-tab="sites">سایت‌ها</button>
+        </div>
+
+        <!-- Techniques Section -->
+        <section id="techniques" class="content-section active">
+            <div class="filter-bar glass">
+                <span class="filter-label">فیلتر:</span>
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="basic">پایه</button>
+                <button class="filter-btn" data-filter="intermediate">متوسط</button>
+                <button class="filter-btn" data-filter="advanced">پیشرفته</button>
+                <button class="filter-btn" data-filter="creative">خلاقانه</button>
+            </div>
+            <div class="cards-grid" id="techniquesGrid"></div>
+        </section>
+
+        <!-- Equipment Section -->
+        <section id="equipment" class="content-section">
+            <div class="filter-bar glass">
+                <span class="filter-label">دسته‌بندی:</span>
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="camera">دوربین</button>
+                <button class="filter-btn" data-filter="lens">لنز</button>
+                <button class="filter-btn" data-filter="audio">صدا</button>
+                <button class="filter-btn" data-filter="light">نور</button>
+                <button class="filter-btn" data-filter="stabilizer">تثبیت‌کننده</button>
+                <button class="filter-btn" data-filter="drone">پهپاد</button>
+            </div>
+            <div class="filter-bar glass" style="margin-top: 10px;">
+                <span class="filter-label">بودجه:</span>
+                <button class="filter-btn budget-low" data-budget="low">اقتصادی</button>
+                <button class="filter-btn budget-mid" data-budget="mid">میان‌رده</button>
+                <button class="filter-btn budget-high" data-budget="high">حرفه‌ای</button>
+            </div>
+            <div class="cards-grid" id="equipmentGrid"></div>
+        </section>
+
+        <!-- Simulator Section -->
+        <section id="simulator" class="content-section">
+            <div class="simulator-container">
+                <div class="simulator-preview glass">
+                    <div class="studio-scene">
+                        <div class="light-source light-key" id="lightKey"></div>
+                        <div class="light-source light-fill" id="lightFill"></div>
+                        <div class="light-source light-back" id="lightBack"></div>
+                        <div class="light-source light-rim" id="lightRim"></div>
+                        <div class="light-source light-bottom" id="lightBottom"></div>
+                        
+                        <div class="subject-model">
+                            <div class="subject-head"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="light-indicator indicator-key" id="indicatorKey">K</div>
+                    <div class="light-indicator indicator-fill" id="indicatorFill">F</div>
+                    <div class="light-indicator indicator-back" id="indicatorBack">B</div>
+                    <div class="light-indicator indicator-rim" id="indicatorRim">R</div>
+                    <div class="light-indicator indicator-bottom" id="indicatorBottom">BG</div>
+                    
+                    <div class="studio-floor"></div>
+                </div>
+
+                <div class="lighting-controls">
+                    <div class="light-control glass">
+                        <div class="light-control-header">
+                            <span class="light-control-name">
+                                <span class="light-dot" id="keyDot"></span>
+                                نور کلید (Key Light)
+                            </span>
+                            <div class="toggle-switch active" id="keyToggle"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" id="keyIntensity" min="0" max="100" value="80">
+                    </div>
+
+                    <div class="light-control glass">
+                        <div class="light-control-header">
+                            <span class="light-control-name">
+                                <span class="light-dot" id="fillDot"></span>
+                                نور پرکننده (Fill Light)
+                            </span>
+                            <div class="toggle-switch" id="fillToggle"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" id="fillIntensity" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="light-control glass">
+                        <div class="light-control-header">
+                            <span class="light-control-name">
+                                <span class="light-dot" id="backDot"></span>
+                                نور پشتی (Back Light)
+                            </span>
+                            <div class="toggle-switch" id="backToggle"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" id="backIntensity" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="light-control glass">
+                        <div class="light-control-header">
+                            <span class="light-control-name">
+                                <span class="light-dot" id="rimDot"></span>
+                                نور حاشیه (Rim Light)
+                            </span>
+                            <div class="toggle-switch" id="rimToggle"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" id="rimIntensity" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="light-control glass">
+                        <div class="light-control-header">
+                            <span class="light-control-name">
+                                <span class="light-dot" id="bottomDot"></span>
+                                نور پایین (Background)
+                            </span>
+                            <div class="toggle-switch" id="bottomToggle"></div>
+                        </div>
+                        <input type="range" class="intensity-slider" id="bottomIntensity" min="0" max="100" value="0">
+                    </div>
+                </div>
+
+                <div class="preset-buttons">
+                    <button class="preset-btn active" data-preset="standard">استاندارد</button>
+                    <button class="preset-btn" data-preset="dramatic">دراماتیک</button>
+                    <button class="preset-btn" data-preset="beauty">بیوتی</button>
+                    <button class="preset-btn" data-preset="product">محصول</button>
+                    <button class="preset-btn" data-preset="interview">مصاحبه</button>
+                    <button class="preset-btn" data-preset="silhouette">سیلوئت</button>
+                    <button class="preset-btn" data-preset="clamshell">کلم‌شل</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sites Section -->
+        <section id="sites" class="content-section">
+            <div class="filter-bar glass">
+                <span class="filter-label">نوع:</span>
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="stock">استوک</button>
+                <button class="filter-btn" data-filter="music">موزیک</button>
+                <button class="filter-btn" data-filter="design">طراحی</button>
+                <button class="filter-btn" data-filter="template">تمپلیت</button>
+            </div>
+            <div class="cards-grid" id="sitesGrid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">ساخته شده با عشق برای جامعه فیلمبرداران و عکاسان ایران</p>
+    </footer>
+
+    <script>
+        // ========== DATA ==========
+        
+        const techniquesData = [
+            // Basic Techniques
+            { icon: "pan", title: "پن (Pan Shot)", description: "چرخش افقی دوربین روی پایه. مناسب برای دنبال کردن حرکت سوژه یا نمایش پانوراما محیط.", difficulty: 1, category: "basic", tags: ["پایه", "افقی", "حرکت"] },
+            { icon: "tilt", title: "تیلت (Tilt Shot)", description: "چرخش عمودی دوربین. برای نمایش ارتفاع ساختمان‌ها، معرفی شخصیت از پا تا سر.", difficulty: 1, category: "basic", tags: ["پایه", "عمودی", "معرفی"] },
+            { icon: "zoom", title: "زام (Zoom Shot)", description: "تغییر فاصله کانونی لنز بدون حرکت دوربین. زام کرش برای لحظات دراماتیک.", difficulty: 1, category: "basic", tags: ["لنز", "تمرکز", "درام"] },
+            { icon: "static", title: "شات ثابت (Static Shot)", description: "دوربین بدون حرکت. تمرکز کامل بر عمل و حرکت سوژه در کادر.", difficulty: 1, category: "basic", tags: ["ثابت", "پایه", "ساده"] },
+            { icon: "handheld", title: "دست‌گرفته (Handheld)", description: "ضبط بدون تثبیت‌کننده. ایجاد حس واقعی‌گری و مستندگونه.", difficulty: 1, category: "basic", tags: ["واقعی", "مستند", "ساده"] },
+            
+            // Intermediate Techniques
+            { icon: "dolly", title: "دولی (Dolly Shot)", description: "حرکت دوربین روی ریل به سمت جلو یا عقب. ایجاد حس تعلیق و عمق در کادر.", difficulty: 2, category: "intermediate", tags: ["ریل", "عمق", "حرفه‌ای"] },
+            { icon: "track", title: "ترکینگ (Tracking Shot)", description: "دنبال کردن سوژه در حال حرکت. ترکیب حرکت دوربین و سوژه برای پویایی.", difficulty: 2, category: "intermediate", tags: ["دنبال‌کردن", "حرکت", "پویا"] },
+            { icon: "crane", title: "کرین (Crane Shot)", description: "حرکت دوربین با جرثقیل. ارتفاع بالا برای نمای وسیع و صحنه‌های حماسی.", difficulty: 2, category: "intermediate", tags: ["جرثقیل", "ارتفاع", "حماسی"] },
+            { icon: "steadicam", title: "استدی‌کم (Steadicam)", description: "سیستم تثبیت برای حرکت روان. مناسب صحنه‌های پیاده‌روی طولانی.", difficulty: 2, category: "intermediate", tags: ["تثبیت", "روان", "حرفه‌ای"] },
+            { icon: "gimbal", title: "گیمبال (Gimbal Shot)", description: "تثبیت الکترونیکی سه محوره. حرکت سیال و نرم با هزینه کمتر.", difficulty: 2, category: "intermediate", tags: ["تثبیت", "الکترونیک", "مدرن"] },
+            { icon: "focus", title: "فوکوس پول (Focus Pull)", description: "تغییر فوکوس از یک سوژه به دیگر. هدایت نگاه بیننده در کادر.", difficulty: 2, category: "intermediate", tags: ["فوکوس", "تمرکز", "روایی"] },
+            { icon: "rack", title: "رک فوکوس (Rack Focus)", description: "تغییر سریع فوکوس برای شروع صحنه یا انتقال توجه.", difficulty: 2, category: "intermediate", tags: ["فوکوس", "انتقال", "سریع"] },
+            { icon: "whip", title: "ویپ پن (Whip Pan)", description: "چرخش سریع دوربین. انتقال پرانرژی بین صحنه‌ها.", difficulty: 2, category: "intermediate", tags: ["سریع", "انتقال", "انرژی"] },
+            
+            // Advanced Techniques
+            { icon: "drone", title: "درن شات (Drone Shot)", description: "ضبط هوایی با پهپاد. نمای وسیع از مناظر و زوایای منحصر به فرد.", difficulty: 3, category: "advanced", tags: ["هوایی", "پهپاد", "منظره"] },
+            { icon: "fpv", title: "FPV Drone", description: "پرواز در موقعیت اول شخص. حرکات آکروباتیک و سرعت بالا.", difficulty: 3, category: "advanced", tags: ["FPV", "هوایی", "اکشن"] },
+            { icon: "bullet", title: "بولت تایم (Bullet Time)", description: "ثبت لحظه از زوایای متعدد همزمان. افکت معروف ماتریکس.", difficulty: 3, category: "advanced", tags: ["زمان", "افکت", "هالیوود"] },
+            { icon: "hyperlapse", title: "هایپرلپس (Hyperlapse)", description: "تایم‌لپس با حرکت دوربین. ترکیب حرکت و شتاب زمان.", difficulty: 3, category: "advanced", tags: ["زمان", "حرکت", "شهری"] },
+            { icon: "motion", title: "موشن کنترل (Motion Control)", description: "حرکت تکرارشونده دقیق با ربات. ترکیب لایه‌ها در پست‌تولید.", difficulty: 3, category: "advanced", tags: ["ربات", "دقیق", "VFX"] },
+            { icon: "parallax", title: "پارالاکس (Parallax)", description: "ایجاد عمق در تصویر ثابت با لایه‌بندی. افکت ۲.۵ بعدی.", difficulty: 3, category: "advanced", tags: ["عمق", "افکت", "پست"] },
+            
+            // Creative Techniques
+            { icon: "timelapse", title: "تایم‌لپس (Time-lapse)", description: "ضبط سریع و پخش آهسته. غروب، ابرها، ترافیک، رشد گیاهان.", difficulty: 2, category: "creative", tags: ["زمان", "طبیعت", "خلاقانه"] },
+            { icon: "light", title: "لایت پینتینگ (Light Painting)", description: "نقاشی با نور در نوردهی طولانی. افکت‌های جادویی شبانه.", difficulty: 2, category: "creative", tags: ["نور", "شب", "هنری"] },
+            { icon: "slowmo", title: "اسلوموشن (Slow Motion)", description: "ضبط سرعت بالا و پخش آهسته. نمایش جزئیات نامرئی.", difficulty: 2, category: "creative", tags: ["سرعت", "جزئیات", "ورزشی"] },
+            { icon: "macro", title: "ماکرو فیلمبرداری", description: "ثبت جزئیات ریز با لنز ماکرو. دنیای پنهان کوچک.", difficulty: 2, category: "creative", tags: ["ماکرو", "جزئیات", "علمی"] },
+            { icon: "split", title: "اسپیلت دیوتی (Split Diopter)", description: "افکت لنز مخصوص برای فوکوس همزمان دو عمق.", difficulty: 3, category: "creative", tags: ["فوکوس", "سینمایی", "ویژه"] },
+            { icon: "dutch", title: "داچ انگل (Dutch Angle)", description: "کج کردن کادر برای ایجاد تنش و ناراحتی.", difficulty: 1, category: "creative", tags: ["زاویه", "تنش", "روانی"] },
+            { icon: "poV", title: "POV شات", description: "نمای چشم سوژه. ورود بیننده به دنیای شخصیت.", difficulty: 1, category: "creative", tags: ["نمای شخصی", "تأثیرگذار", "حماسی"] },
+            { icon: "mask", title: "ماسکینگ (Masking)", description: "پنهان کردن بخشی از کادر. ایجاد عمق و رمز و راز.", difficulty: 2, category: "creative", tags: ["کادر", "هنری", "خلاقانه"] },
+            { icon: "long", title: "لنگ شات (Long Take)", description: "پلن واحد طولانی بدون برش. تمرکز بر بازی و کارگردانی.", difficulty: 3, category: "creative", tags: ["برش", "تک‌پلن", "هنری"] },
+            { icon: "mirror", title: "انعکاس (Reflection Shot)", description: "استفاده از سطوح بازتاب‌دهنده. کادربندی خلاقانه.", difficulty: 1, category: "creative", tags: ["انعکاس", "خلاقانه", "ساده"] }
+        ];
+
+        const equipmentData = [
+            // Cameras - Low Budget
+            { category: "camera", name: "Canon EOS M50 Mark II", price: "۱۵-۱۸ میلیون تومان", budget: "low", specs: { sensor: "APS-C ۲۴ مگاپیکسل", video: "4K 24fps", features: "اتوفوکوس دوپیکسلی" }, icon: "camera" },
+            { category: "camera", name: "Sony ZV-E10", price: "۱۸-۲۲ میلیون تومان", budget: "low", specs: { sensor: "APS-C ۲۴ مگاپیکسل", video: "4K 30fps", features: "بهینه ویدیو" }, icon: "camera" },
+            { category: "camera", name: "Fujifilm X-T30 II", price: "۲۵-۳۰ میلیون تومان", budget: "low", specs: { sensor: "APS-C ۲۶ مگاپیکسل", video: "4K 30fps", features: "فیلم‌سیمولیشن" }, icon: "camera" },
+            { category: "camera", name: "Panasonic G7", price: "۸-۱۲ میلیون تومان", budget: "low", specs: { sensor: "Micro 4/3", video: "4K 30fps", features: "ارزان 4K" }, icon: "camera" },
+            
+            // Cameras - Mid Budget
+            { category: "camera", name: "Sony A6700", price: "۴۵-۵۵ میلیون تومان", budget: "mid", specs: { sensor: "APS-C ۲۶ مگاپیکسل", video: "4K 120fps", features: "AI AF پیشرفته" }, icon: "camera" },
+            { category: "camera", name: "Canon R8", price: "۵۰-۶۰ میلیون تومان", budget: "mid", specs: { sensor: "فول‌فریم ۲۴ مگاپیکسل", video: "4K 60fps", features: "فول‌فریم جمع‌وجور" }, icon: "camera" },
+            { category: "camera", name: "Fujifilm X-S20", price: "۴۰-۴۸ میلیون تومان", budget: "mid", specs: { sensor: "APS-C ۲۶ مگاپیکسل", video: "6K 30fps", features: "IBIS" }, icon: "camera" },
+            { category: "camera", name: "Sony A7 III", price: "۵۵-۶۵ میلیون تومان", budget: "mid", specs: { sensor: "فول‌فریم ۲۴ مگاپیکسل", video: "4K 30fps", features: "باتری قوی" }, icon: "camera" },
+            
+            // Cameras - High Budget
+            { category: "camera", name: "Sony A7 IV", price: "۸۵-۱۰۰ میلیون تومان", budget: "high", specs: { sensor: "فول‌فریم ۳۳ مگاپیکسل", video: "4K 60fps", features: "برترین تمام‌کاره" }, icon: "camera" },
+            { category: "camera", name: "Canon R5", price: "۱۱۰-۱۳۰ میلیون تومان", budget: "high", specs: { sensor: "فول‌فریم ۴۵ مگاپیکسل", video: "8K RAW", features: "قابلیت‌های سینمایی" }, icon: "camera" },
+            { category: "camera", name: "Sony FX3", price: "۱۲۰-۱۴۰ میلیون تومان", budget: "high", specs: { sensor: "فول‌فریم ۱۲ مگاپیکسل", video: "4K 120fps", features: "سینمایی کامپکت" }, icon: "camera" },
+            { category: "camera", name: "Blackmagic 6K Pro", price: "۹۰-۱۱۰ میلیون تومان", budget: "high", specs: { sensor: "Super 35", video: "6K RAW", features: "حرفه‌ای استودیو" }, icon: "camera" },
+            { category: "camera", name: "RED Komodo", price: "۱۸۰-۲۲۰ میلیون تومان", budget: "high", specs: { sensor: "Super 35", video: "6K RAW", features: "سینمایی برتر" }, icon: "camera" },
+            
+            // Lenses - Low Budget
+            { category: "lens", name: "Sigma 30mm f/1.4 DC DN", price: "۸-۱۰ میلیون تومان", budget: "low", specs: { mount: "Sony E / L-Mount", aperture: "f/1.4", features: "پرتره ارزان" }, icon: "lens" },
+            { category: "lens", name: "Tamron 28-75mm f/2.8", price: "۲۲-۲۸ میلیون تومان", budget: "low", specs: { mount: "Sony E", aperture: "f/2.8", features: "زوم استاندارد" }, icon: "lens" },
+            { category: "lens", name: "Canon 50mm f/1.8 STM", price: "۶-۸ میلیون تومان", budget: "low", specs: { mount: "Canon RF/EF", aperture: "f/1.8", features: "Nifty Fifty" }, icon: "lens" },
+            
+            // Lenses - Mid Budget
+            { category: "lens", name: "Sony 24-70mm f/2.8 GM I", price: "۵۵-۶۵ میلیون تومان", budget: "mid", specs: { mount: "Sony E", aperture: "f/2.8", features: "G Master" }, icon: "lens" },
+            { category: "lens", name: "Sigma 18-35mm f/1.8 Art", price: "۲۸-۳۵ میلیون تومان", budget: "mid", specs: { mount: "Canon/Nikon/Sony", aperture: "f/1.8", features: "روشن‌ترین زوم" }, icon: "lens" },
+            { category: "lens", name: "Sony 85mm f/1.4 GM", price: "۶۰-۷۰ میلیون تومان", budget: "mid", specs: { mount: "Sony E", aperture: "f/1.4", features: "پرتره برتر" }, icon: "lens" },
+            
+            // Lenses - High Budget
+            { category: "lens", name: "Sony 24-70mm f/2.8 GM II", price: "۸۵-۹۵ میلیون تومان", budget: "high", specs: { mount: "Sony E", aperture: "f/2.8", features: "سبک‌تر و بهتر" }, icon: "lens" },
+            { category: "lens", name: "Canon RF 50mm f/1.2L", price: "۱۰۰-۱۲۰ میلیون تومان", budget: "high", specs: { mount: "Canon RF", aperture: "f/1.2", features: "افسانه‌ای" }, icon: "lens" },
+            { category: "lens", name: "Zeiss CP.3 50mm T2.1", price: "۱۲۰-۱۴۰ میلیون تومان", budget: "high", specs: { mount: "غیرقابل تعویض", aperture: "T2.1", features: "سینمایی Compact Prime" }, icon: "lens" },
+            
+            // Audio - Low Budget
+            { category: "audio", name: "Rode VideoMic Go", price: "۳-۴ میلیون تومان", budget: "low", specs: { type: "شاتگان", connection: "3.5mm", features: "سبک و ساده" }, icon: "audio" },
+            { category: "audio", name: "Boya BY-M1", price: "۶۰۰-۸۰۰ هزار تومان", budget: "low", specs: { type: "یقه‌ای", connection: "3.5mm", features: "ارزان‌ترین" }, icon: "audio" },
+            { category: "audio", name: "Rode Wireless GO II", price: "۱۲-۱۵ میلیون تومان", budget: "low", specs: { type: "وایرلس", connection: "2.4GHz", features: "دو گیرنده" }, icon: "audio" },
+            
+            // Audio - Mid Budget
+            { category: "audio", name: "Rode NTG5", price: "۲۰-۲۵ میلیون تومان", budget: "mid", specs: { type: "شاتگان", connection: "XLR", features: "سینمایی" }, icon: "audio" },
+            { category: "audio", name: "DJI Mic", price: "۱۸-۲۲ میلیون تومان", budget: "mid", specs: { type: "وایرلس", connection: "2.4GHz", features: "کیس شارژ" }, icon: "audio" },
+            { category: "audio", name: "Sennheiser MKE 600", price: "۲۵-۳۰ میلیون تومان", budget: "mid", specs: { type: "شاتگان", connection: "XLR/3.5mm", features: "حرفه‌ای" }, icon: "audio" },
+            
+            // Audio - High Budget
+            { category: "audio", name: "Sennheiser MKH 416", price: "۶۰-۷۰ میلیون تومان", budget: "high", specs: { type: "شاتگان", connection: "XLR", features: "استاندارد هالیوود" }, icon: "audio" },
+            { category: "audio", name: "Sony UWP-D21", price: "۴۵-۵۵ میلیون تومان", budget: "high", specs: { type: "وایرلس", connection: "UHF", features: "حرفه‌ای" }, icon: "audio" },
+            { category: "audio", name: "Zoom F6", price: "۵۰-۶۰ میلیون تومان", budget: "high", specs: { type: "رکوردر", connection: "32-bit float", features: "بدون کلیپ" }, icon: "audio" },
+            
+            // Light - Low Budget
+            { category: "light", name: "Godox SL60W", price: "۴-۵ میلیون تومان", budget: "low", specs: { power: "۶۰ وات", temp: "5600K", features: "ثابت" }, icon: "light" },
+            { category: "light", name: "GVM 800D", price: "۵-۶ میلیون تومان", budget: "low", specs: { power: "۴۰ وات", temp: "3200-5600K", features: "متغیر" }, icon: "light" },
+            { category: "light", name: "Godox VL150", price: "۱۲-۱۵ میلیون تومان", budget: "low", specs: { power: "۱۵۰ وات", temp: "5600K", features: "قدرتمند" }, icon: "light" },
+            
+            // Light - Mid Budget
+            { category: "light", name: "Aputure 120D II", price: "۲۵-۳۰ میلیون تومان", budget: "mid", specs: { power: "۱۲۰ وات", temp: "5600K", features: "Bowens Mount" }, icon: "light" },
+            { category: "light", name: "Godox SL200 III", price: "۱۸-۲۲ میلیون تومان", budget: "mid", specs: { power: "۲۰۰ وات", temp: "5600K", features: "اپلیکیشن" }, icon: "light" },
+            { category: "light", name: "Nanlite Forza 300", price: "۳۵-۴۰ میلیون تومان", budget: "mid", specs: { power: "۳۰۰ وات", temp: "5600K", features: "سایه نرم" }, icon: "light" },
+            
+            // Light - High Budget
+            { category: "light", name: "Aputure 600D Pro", price: "۷۰-۸۰ میلیون تومان", budget: "high", specs: { power: "۶۰۰ وات", temp: "5600K", features: "حرفه‌ای" }, icon: "light" },
+            { category: "light", name: "ARRI SkyPanel S60", price: "۱۸۰-۲۲۰ میلیون تومان", budget: "high", specs: { power: "۴۵۵ وات", temp: "2800-10000K", features: "استاندارد سینما" }, icon: "light" },
+            { category: "light", name: "Aputure LS 600x Pro", price: "۹۰-۱۰۰ میلیون تومان", budget: "high", specs: { power: "۶۰۰ وات", temp: "2700-6500K", features: "بی‌رنگ" }, icon: "light" },
+            
+            // Stabilizers - Low Budget
+            { category: "stabilizer", name: "DJI OM 5", price: "۵-۶ میلیون تومان", budget: "low", specs: { payload: "۲۵۰ گرم", features: "گیمبال موبایل", type: "موبایل" }, icon: "stabilizer" },
+            { category: "stabilizer", name: "Zhiyun Crane M3", price: "۱۵-۱۸ میلیون تومان", budget: "low", specs: { payload: "۷۰۰ گرم", features: "سبک", type: "دوربین" }, icon: "stabilizer" },
+            
+            // Stabilizers - Mid Budget
+            { category: "stabilizer", name: "DJI RS 3", price: "۳۵-۴۰ میلیون تومان", budget: "mid", specs: { payload: "۳ کیلوگرم", features: "اتوالاک", type: "دوربین" }, icon: "stabilizer" },
+            { category: "stabilizer", name: "Zhiyun Crane 3S", price: "۴۰-۴۵ میلیون تومان", budget: "mid", specs: { payload: "۶.۵ کیلوگرم", features: "سنگین", type: "دوربین" }, icon: "stabilizer" },
+            
+            // Stabilizers - High Budget
+            { category: "stabilizer", name: "DJI RS 3 Pro", price: "۵۵-۶۵ میلیون تومان", budget: "high", specs: { payload: "۴.۵ کیلوگرم", features: "ActiveTrack Pro", type: "دوربین" }, icon: "stabilizer" },
+            { category: "stabilizer", name: "DJI Ronin 2", price: "۱۲۰-۱۴۰ میلیون تومان", budget: "high", specs: { payload: "۱۳ کیلوگرم", features: "سینمایی", type: "حرفه‌ای" }, icon: "stabilizer" },
+            
+            // Drones - Low Budget
+            { category: "drone", name: "DJI Mini 3", price: "۲۵-۳۰ میلیون تومان", budget: "low", specs: { camera: "4K/60fps", flight: "۳۸ دقیقه", features: "زیر ۲۴۹ گرم" }, icon: "drone" },
+            { category: "drone", name: "DJI Air 2S", price: "۳۵-۴۰ میلیون تومان", budget: "low", specs: { camera: "5.4K/30fps", flight: "۳۱ دقیقه", features: "سنسور ۱ اینچ" }, icon: "drone" },
+            
+            // Drones - Mid Budget
+            { category: "drone", name: "DJI Mavic 3 Classic", price: "۷۰-۸۰ میلیون تومان", budget: "mid", specs: { camera: "Hasselblad", flight: "۴۶ دقیقه", features: "فول‌فریم" }, icon: "drone" },
+            { category: "drone", name: "Autel EVO II Pro", price: "۶۵-۷۵ میلیون تومان", budget: "mid", specs: { camera: "6K", flight: "۴۲ دقیقه", features: "متغیر دیافراگم" }, icon: "drone" },
+            
+            // Drones - High Budget
+            { category: "drone", name: "DJI Mavic 3 Pro", price: "۱۱۰-۱۳۰ میلیون تومان", budget: "high", specs: { camera: "هرتزلblad ۳ لنز", flight: "۴۳ دقیقه", features: "سه لنز" }, icon: "drone" },
+            { category: "drone", name: "DJI Inspire 3", price: "۳۰۰-۳۵۰ میلیون تومان", budget: "high", specs: { camera: "8K ProRes RAW", flight: "۲۸ دقیقه", features: "سینمایی حرفه‌ای" }, icon: "drone" },
+            { category: "drone", name: "FPV Custom", price: "۴۰-۸۰ میلیون تومان", budget: "mid", specs: { camera: "GoPro/Action", flight: "۱۰-۱۵ دقیقه", features: "آکروباتیک" }, icon: "drone" }
+        ];
+
+        const sitesData = [
+            // Stock
+            { name: "Pexels", type: "ویدیو و عکس استوک", category: "stock", icon: "Px", iconBg: "linear-gradient(135deg, #05a081, #028a70)", description: "ویدیوها و عکس‌های رایگان با کیفیت بالا.", features: ["رایگان", "4K", "بدون ارجاع"] },
+            { name: "Unsplash", type: "عکس استوک", category: "stock", icon: "Un", iconBg: "linear-gradient(135deg, #333, #111)", description: "عکس‌های هنری از عکاسان حرفه‌ای.", features: ["رایگان", "هنری", "کیفیت بالا"] },
+            { name: "Pixabay", type: "ویدیو و عکس", category: "stock", icon: "Px", iconBg: "linear-gradient(135deg, #00ab6c, #00875a)", description: "منبع عظیم محتوای رایگان.", features: ["رایگان", "وکتور", "موزیک"] },
+            { name: "Videvo", type: "ویدیو استوک", category: "stock", icon: "Vd", iconBg: "linear-gradient(135deg, #5c6bc0, #3949ab)", description: "ویدیوهای رایگان و پریمیوم.", features: ["ویدیو", "افکت", "انیمیشن"] },
+            { name: "Coverr", type: "ویدیو پس‌زمینه", category: "stock", icon: "Cv", iconBg: "linear-gradient(135deg, #263238, #102027)", description: "ویدیوهای مناسب صفحه اصلی سایت.", features: ["رایگان", "پس‌زمینه", "وب‌سایت"] },
+            
+            // Music
+            { name: "Artlist", type: "موزیک بدون کپی‌رایت", category: "music", icon: "Al", iconBg: "linear-gradient(135deg, #00a8f3, #0088cc)", description: "موزیک حرفه‌ای با اشتراک ماهانه.", features: ["اشتراک", "کیفیت بالا", "استراحت"] },
+            { name: "Epidemic Sound", type: "موزیک یوتیوب", category: "music", icon: "ES", iconBg: "linear-gradient(135deg, #6b3fa0, #4a2d70)", description: "بهترین انتخاب یوتیوبرها.", features: ["یوتیوب فرندلی", "جستجوی هوشمند", "پلی‌لیست"] },
+            { name: "Musicbed", type: "موزیک سینمایی", category: "music", icon: "Mb", iconBg: "linear-gradient(135deg, #1a1a2e, #16213e)", description: "موزیک‌های احساسی و سینمایی.", features: ["سینمایی", "احساسی", "حرفه‌ای"] },
+            { name: "Bensound", type: "موزیک رایگان", category: "music", icon: "Bs", iconBg: "linear-gradient(135deg, #e74c3c, #c0392b)", description: "موزیک‌های رایگان با ارجاع.", features: ["رایگان", "آسان", "تنوع"] },
+            { name: "Audio Jungle", type: "موزیک و افکت", category: "music", icon: "AJ", iconBg: "linear-gradient(135deg, #87bb3c, #6aa32e)", description: "بازار بزرگ موزیک و افکت صوتی.", features: ["پرداخت تک", "تنوع", "افکت"] },
+            
+            // Design
+            { name: "Canva", type: "طراحی آنلاین", category: "design", icon: "Ca", iconBg: "linear-gradient(135deg, #00c4cc, #0096a0)", description: "طراحی تامنیل، استوری و پوستر.", features: ["قالب آماده", "ویرایش آنلاین", "تیم"] },
+            { name: "Figma", type: "طراحی UI/UX", category: "design", icon: "Fg", iconBg: "linear-gradient(135deg, #f24e1e, #a259ff)", description: "ابزار طراحی رابط کاربری.", features: ["رایگان", "همکاری", "پلاگین"] },
+            { name: "Photopea", type: "ویرایش عکس آنلاین", category: "design", icon: "Ph", iconBg: "linear-gradient(135deg, #18a497, #0d7377)", description: "فتوشاپ آنلاین رایگان.", features: ["رایگان", "PSD", "آنلاین"] },
+            
+            // Templates
+            { name: "Motion Array", type: "تمپلیت و لوت", category: "template", icon: "MA", iconBg: "linear-gradient(135deg, #ff6b35, #e55a25)", description: "تمپلیت‌های پریمیر و افترافکت.", features: ["تمپلیت", "لوت", "پلاگین"] },
+            { name: "Envato Elements", type: "منابع چندرسانه‌ای", category: "template", icon: "Ev", iconBg: "linear-gradient(135deg, #81c442, #5fa02a)", description: "همه چیز در یک اشتراک.", features: ["اشتراک", "همه‌کاره", "آپدیت"] },
+            { name: "Mixkit", type: "ویدیو و تمپلیت رایگان", category: "template", icon: "Mk", iconBg: "linear-gradient(135deg, #f72585, #b5179e)", description: "محتوای رایگان از Envato.", features: ["رایگان", "تمپلیت", "موزیک"] },
+            { name: "VideoHive", type: "تمپلیت افترافکت", category: "template", icon: "VH", iconBg: "linear-gradient(135deg, #00a0dc, #0077b5)", description: "بازار تمپلیت‌های ویدیویی.", features: ["پرداخت تک", "تنوع", "کیفیت"] },
+            { name: "Cinecom", type: "آموزش و تمپلیت", category: "template", icon: "Cc", iconBg: "linear-gradient(135deg, #ee4444, #cc2222)", description: "آموزش و تمپلیت‌های سینمایی.", features: ["آموزش", "تمپلیت", "پریمیر"] }
+        ];
+
+        // ========== ICONS ==========
+        const iconSVGs = {
+            camera: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" /></svg>`,
+            lens: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>`,
+            audio: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>`,
+            light: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>`,
+            stabilizer: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15" /></svg>`,
+            drone: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12h.01M12 12h.01M12 12h.01" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>`
+        };
+
+        const techniqueIcons = {
+            pan: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+            tilt: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>`,
+            zoom: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>`,
+            static: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="12" r="3" /></svg>`,
+            handheld: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" /></svg>`,
+            dolly: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`,
+            track: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>`,
+            crane: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3" /></svg>`,
+            steadicam: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>`,
+            gimbal: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M2 12h4m12 0h4" /></svg>`,
+            focus: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`,
+            rack: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01" /></svg>`,
+            whip: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+            drone: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>`,
+            fpv: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>`,
+            bullet: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            hyperlapse: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" d="M4 4l16 16" /></svg>`,
+            motion: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+            parallax: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>`,
+            timelapse: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            light: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
+            slowmo: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+            macro: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>`,
+            split: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>`,
+            dutch: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" transform="rotate(15 12 12)" /></svg>`,
+            poV: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`,
+            mask: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><rect x="8" y="8" width="8" height="8" /></svg>`,
+            long: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            mirror: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18L8 7m4-4l4 4m-4 14l-4-4m4 4l4-4" /></svg>`
+        };
+
+        // ========== DOM ELEMENTS ==========
+        let mobileMenuBtn, mobileNav, tabBtns, contentSections, navLinks, mobileNavLinks, searchInput;
+        let techniquesGrid, equipmentGrid, sitesGrid;
+        let currentTechFilter = 'all';
+        let currentEquipFilter = 'all';
+        let currentBudgetFilter = null;
+        let currentSiteFilter = 'all';
+
+        // ========== LIGHTING SIMULATOR STATE ==========
+        const lightState = {
+            key: { active: true, intensity: 80 },
+            fill: { active: false, intensity: 0 },
+            back: { active: false, intensity: 0 },
+            rim: { active: false, intensity: 0 },
+            bottom: { active: false, intensity: 0 }
+        };
+
+        const lightPresets = {
+            standard: { key: { active: true, intensity: 80 }, fill: { active: false, intensity: 0 }, back: { active: false, intensity: 0 }, rim: { active: false, intensity: 0 }, bottom: { active: false, intensity: 0 } },
+            dramatic: { key: { active: true, intensity: 100 }, fill: { active: false, intensity: 0 }, back: { active: true, intensity: 60 }, rim: { active: false, intensity: 0 }, bottom: { active: false, intensity: 0 } },
+            beauty: { key: { active: true, intensity: 70 }, fill: { active: true, intensity: 50 }, back: { active: false, intensity: 0 }, rim: { active: false, intensity: 0 }, bottom: { active: false, intensity: 0 } },
+            product: { key: { active: true, intensity: 60 }, fill: { active: true, intensity: 40 }, back: { active: true, intensity: 80 }, rim: { active: true, intensity: 50 }, bottom: { active: false, intensity: 0 } },
+            interview: { key: { active: true, intensity: 75 }, fill: { active: true, intensity: 35 }, back: { active: true, intensity: 50 }, rim: { active: false, intensity: 0 }, bottom: { active: false, intensity: 0 } },
+            silhouette: { key: { active: false, intensity: 0 }, fill: { active: false, intensity: 0 }, back: { active: true, intensity: 100 }, rim: { active: false, intensity: 0 }, bottom: { active: false, intensity: 0 } },
+            clamshell: { key: { active: true, intensity: 70 }, fill: { active: false, intensity: 0 }, back: { active: false, intensity: 0 }, rim: { active: false, intensity: 0 }, bottom: { active: true, intensity: 50 } }
+        };
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            mobileNav = document.querySelector('.mobile-nav');
+            tabBtns = document.querySelectorAll('.tab-btn');
+            contentSections = document.querySelectorAll('.content-section');
+            navLinks = document.querySelectorAll('.nav-link');
+            mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            searchInput = document.getElementById('searchInput');
+            techniquesGrid = document.getElementById('techniquesGrid');
+            equipmentGrid = document.getElementById('equipmentGrid');
+            sitesGrid = document.getElementById('sitesGrid');
+
+            // Render content
+            renderTechniques(techniquesData);
+            renderEquipment(equipmentData);
+            renderSites(sitesData);
+
+            // Setup event listeners
+            setupEventListeners();
+            setupLightingSimulator();
+        });
+
+        // ========== RENDER FUNCTIONS ==========
+        function renderTechniques(data) {
+            if (!techniquesGrid) return;
+            techniquesGrid.innerHTML = data.map((item, index) => `
+                <div class="glass-card technique-card reveal" style="transition-delay: ${index * 0.05}s">
+                    <div class="technique-icon">${techniqueIcons[item.icon] || techniqueIcons.pan}</div>
+                    <h3 class="technique-title">${item.title}</h3>
+                    <p class="technique-description">${item.description}</p>
+                    <div class="technique-difficulty">
+                        ${[1,2,3].map(i => `<span class="difficulty-dot ${i <= item.difficulty ? 'active' : ''}"></span>`).join('')}
+                        <span style="margin-right: 8px; font-size: 0.75rem; color: var(--text-muted);">
+                            ${item.difficulty === 1 ? 'پایه' : item.difficulty === 2 ? 'متوسط' : 'پیشرفته'}
+                        </span>
+                    </div>
+                    <div class="technique-tags">
+                        ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(initRevealAnimations, 100);
+        }
+
+        function renderEquipment(data) {
+            if (!equipmentGrid) return;
+            equipmentGrid.innerHTML = data.map((item, index) => `
+                <div class="glass-card equipment-card category-${item.category} reveal" style="transition-delay: ${index * 0.05}s">
+                    <div class="equipment-header">
+                        <span class="equipment-category-badge">${getCategoryName(item.category)}</span>
+                        <span class="budget-badge budget-${item.budget}">${getBudgetLabel(item.budget)}</span>
+                    </div>
+                    <div class="equipment-icon-wrapper">
+                        ${iconSVGs[item.icon] || iconSVGs.camera}
+                    </div>
+                    <div class="equipment-content">
+                        <h3 class="equipment-name">${item.name}</h3>
+                        <div class="equipment-price">${item.price}</div>
+                        <div class="equipment-specs">
+                            ${Object.entries(item.specs).map(([key, value]) => `
+                                <div class="equipment-spec">
+                                    <span>${getSpecLabel(key)}</span>
+                                    <span class="equipment-spec-value">${value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(initRevealAnimations, 100);
+        }
+
+        function renderSites(data) {
+            if (!sitesGrid) return;
+            sitesGrid.innerHTML = data.map((item, index) => `
+                <div class="glass-card site-card reveal" style="transition-delay: ${index * 0.05}s">
+                    <div class="site-header">
+                        <div class="site-icon" style="background: ${item.iconBg}">${item.icon}</div>
+                        <div>
+                            <h3 class="site-name">${item.name}</h3>
+                            <span class="site-type">${item.type}</span>
+                        </div>
+                    </div>
+                    <p class="site-description">${item.description}</p>
+                    <div class="site-features">
+                        ${item.features.map(f => `<span class="feature-tag">${f}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(initRevealAnimations, 100);
+        }
+
+        // ========== HELPER FUNCTIONS ==========
+        function getCategoryName(cat) {
+            const names = {
+                camera: 'دوربین',
+                lens: 'لنز',
+                audio: 'صدا',
+                light: 'نور',
+                stabilizer: 'تثبیت‌کننده',
+                drone: 'پهپاد'
+            };
+            return names[cat] || cat;
+        }
+
+        function getBudgetLabel(budget) {
+            const labels = { low: 'اقتصادی', mid: 'میان‌رده', high: 'حرفه‌ای' };
+            return labels[budget] || budget;
+        }
+
+        function getSpecLabel(key) {
+            const labels = {
+                sensor: 'سنسور',
+                video: 'ویدیو',
+                features: 'ویژگی',
+                mount: 'لنز ماونت',
+                aperture: 'دیافراگم',
+                type: 'نوع',
+                connection: 'اتصال',
+                power: 'قدرت',
+                temp: 'دمای رنگ',
+                payload: 'بار',
+                camera: 'دوربین',
+                flight: 'پرواز'
+            };
+            return labels[key] || key;
+        }
+
+        // ========== EVENT LISTENERS ==========
+        function setupEventListeners() {
+            // Mobile menu
+            if (mobileMenuBtn && mobileNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenuBtn.classList.toggle('active');
+                    mobileNav.classList.toggle('active');
+                });
+            }
+
+            // Tabs
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === tab) section.classList.add('active');
+                    });
+                });
+            });
+
+            // Nav links
+            const allNavLinks = [...navLinks, ...mobileNavLinks];
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const section = link.dataset.section;
+                    allNavLinks.forEach(l => l.classList.remove('active'));
+                    navLinks.forEach(l => { if (l.dataset.section === section) l.classList.add('active'); });
+                    mobileNavLinks.forEach(l => { if (l.dataset.section === section) l.classList.add('active'); });
+                    
+                    if (mobileMenuBtn && mobileNav) {
+                        mobileMenuBtn.classList.remove('active');
+                        mobileNav.classList.remove('active');
+                    }
+
+                    if (section !== 'home') {
+                        tabBtns.forEach(b => {
+                            b.classList.remove('active');
+                            if (b.dataset.tab === section) b.classList.add('active');
+                        });
+                        contentSections.forEach(s => {
+                            s.classList.remove('active');
+                            if (s.id === section) s.classList.add('active');
+                        });
+                    }
+                });
+            });
+
+            // Search
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const query = e.target.value.toLowerCase().trim();
+                    if (!query) {
+                        renderTechniques(filterTechniques(currentTechFilter));
+                        renderEquipment(filterEquipment(currentEquipFilter, currentBudgetFilter));
+                        renderSites(filterSites(currentSiteFilter));
+                        return;
+                    }
+
+                    const filteredTech = techniquesData.filter(t =>
+                        t.title.toLowerCase().includes(query) ||
+                        t.description.toLowerCase().includes(query) ||
+                        t.tags.some(tag => tag.toLowerCase().includes(query))
+                    );
+
+                    const filteredEquip = equipmentData.filter(e =>
+                        e.name.toLowerCase().includes(query) ||
+                        e.category.toLowerCase().includes(query)
+                    );
+
+                    const filteredSites = sitesData.filter(s =>
+                        s.name.toLowerCase().includes(query) ||
+                        s.type.toLowerCase().includes(query)
+                    );
+
+                    renderTechniques(filteredTech);
+                    renderEquipment(filteredEquip);
+                    renderSites(filteredSites);
+                });
+            }
+
+            // Technique filters
+            document.querySelectorAll('#techniques .filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#techniques .filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTechFilter = btn.dataset.filter;
+                    renderTechniques(filterTechniques(currentTechFilter));
+                });
+            });
+
+            // Equipment category filters
+            document.querySelectorAll('#equipment .filter-btn[data-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#equipment .filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentEquipFilter = btn.dataset.filter;
+                    renderEquipment(filterEquipment(currentEquipFilter, currentBudgetFilter));
+                });
+            });
+
+            // Equipment budget filters
+            document.querySelectorAll('#equipment .filter-btn[data-budget]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('active')) {
+                        btn.classList.remove('active');
+                        currentBudgetFilter = null;
+                    } else {
+                        document.querySelectorAll('#equipment .filter-btn[data-budget]').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        currentBudgetFilter = btn.dataset.budget;
+                    }
+                    renderEquipment(filterEquipment(currentEquipFilter, currentBudgetFilter));
+                });
+            });
+
+            // Site filters
+            document.querySelectorAll('#sites .filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#sites .filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSiteFilter = btn.dataset.filter;
+                    renderSites(filterSites(currentSiteFilter));
+                });
+            });
+        }
+
+        // ========== FILTER FUNCTIONS ==========
+        function filterTechniques(category) {
+            if (category === 'all') return techniquesData;
+            return techniquesData.filter(t => t.category === category);
+        }
+
+        function filterEquipment(category, budget) {
+            let filtered = equipmentData;
+            if (category !== 'all') {
+                filtered = filtered.filter(e => e.category === category);
+            }
+            if (budget) {
+                filtered = filtered.filter(e => e.budget === budget);
+            }
+            return filtered;
+        }
+
+        function filterSites(category) {
+            if (category === 'all') return sitesData;
+            return sitesData.filter(s => s.category === category);
+        }
+
+        // ========== LIGHTING SIMULATOR ==========
+        function setupLightingSimulator() {
+            // Toggle switches
+            ['key', 'fill', 'back', 'rim', 'bottom'].forEach(light => {
+                const toggle = document.getElementById(`${light}Toggle`);
+                const slider = document.getElementById(`${light}Intensity`);
+                const dot = document.getElementById(`${light}Dot`);
+                const indicator = document.getElementById(`indicator${light.charAt(0).toUpperCase() + light.slice(1)}`);
+
+                if (toggle) {
+                    toggle.addEventListener('click', () => {
+                        lightState[light].active = !lightState[light].active;
+                        toggle.classList.toggle('active', lightState[light].active);
+                        if (dot) dot.classList.toggle('active', lightState[light].active);
+                        updateLightVisual(light);
+                    });
+                }
+
+                if (slider) {
+                    slider.addEventListener('input', (e) => {
+                        lightState[light].intensity = parseInt(e.target.value);
+                        updateLightVisual(light);
+                    });
+                }
+            });
+
+            // Preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const preset = btn.dataset.preset;
+                    applyPreset(preset);
+                });
+            });
+
+            // Initial render
+            updateAllLights();
+        }
+
+        function updateLightVisual(light) {
+            const lightEl = document.getElementById(`light${light.charAt(0).toUpperCase() + light.slice(1)}`);
+            const indicator = document.getElementById(`indicator${light.charAt(0).toUpperCase() + light.slice(1)}`);
+            
+            if (lightEl) {
+                if (lightState[light].active && lightState[light].intensity > 0) {
+                    lightEl.classList.add('active');
+                    const opacity = Math.max(0.2, lightState[light].intensity / 100);
+                    lightEl.style.opacity = opacity;
+                    lightEl.style.transform = `scale(${0.5 + (lightState[light].intensity / 200)})`;
+                } else {
+                    lightEl.classList.remove('active');
+                }
+            }
+
+            if (indicator) {
+                indicator.classList.toggle('active', lightState[light].active && lightState[light].intensity > 0);
+            }
+        }
+
+        function updateAllLights() {
+            ['key', 'fill', 'back', 'rim', 'bottom'].forEach(light => {
+                updateLightVisual(light);
+                
+                const toggle = document.getElementById(`${light}Toggle`);
+                const slider = document.getElementById(`${light}Intensity`);
+                const dot = document.getElementById(`${light}Dot`);
+
+                if (toggle) toggle.classList.toggle('active', lightState[light].active);
+                if (slider) slider.value = lightState[light].intensity;
+                if (dot) dot.classList.toggle('active', lightState[light].active);
+            });
+        }
+
+        function applyPreset(preset) {
+            const presetData = lightPresets[preset];
+            if (!presetData) return;
+
+            ['key', 'fill', 'back', 'rim', 'bottom'].forEach(light => {
+                lightState[light] = { ...presetData[light] };
+            });
+
+            updateAllLights();
+        }
+
+        // ========== REVEAL ANIMATIONS ==========
+        function initRevealAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
